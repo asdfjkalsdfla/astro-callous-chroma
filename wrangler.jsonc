@@ -1,8 +1,6 @@
 {
 	"compatibility_date": "2026-03-12",
-	"compatibility_flags": [
-		"global_fetch_strictly_public"
-	],
+	"compatibility_flags": ["global_fetch_strictly_public"],
 	"name": "callous-chroma",
 	"main": "@astrojs/cloudflare/entrypoints/server",
 	"workers_dev": true,
@@ -13,9 +11,30 @@
 	"observability": {
 		"enabled": true
 	},
+	"kv_namespaces": [
+		{
+			"binding": "<MY_NAMESPACE>",
+			"id": "<GLOBAL_KV_ID>"
+		}
+	],
 	"env": {
 		"staging": {
-			"name": "staging"
+			"name": "staging",
+			"kv_namespaces": [
+				{
+					"binding": "<MY_NAMESPACE>",
+					"id": "<STAGING_KV_ID>"
+				}
+			]
+		},
+		"dev": {
+			"name": "dev",
+			"kv_namespaces": [
+				{
+					"binding": "<MY_NAMESPACE>",
+					"id": "<DEV_KV_ID>"
+				}
+			]
 		}
 	}
 }
